@@ -56,8 +56,10 @@
 
   /* ---------- language ---------- */
   function applyStaticText() {
+    var dict = DATA.i18n[state.lang] || DATA.i18n.ar;
     $$('[data-i18n]').forEach(function (el) {
-      var value = byPath(DATA, el.getAttribute('data-i18n'));
+      var key = el.getAttribute('data-i18n');
+      var value = dict[key] != null ? dict[key] : byPath(DATA, key);
       if (value == null) return;
       el.textContent = pick(value);
     });
